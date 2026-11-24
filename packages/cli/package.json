@@ -11,10 +11,10 @@
   "homepage": "https://sonikki.gg",
   "repository": {
     "type": "git",
-    "url": "YOUR_GITHUB_REPOSITORY_URL"
+    "url": "https://github.com/S0nikki/NexusORM"
   },
   "bugs": {
-    "url": "YOUR_GITHUB_ISSUES_URL"
+    "url": "https://github.com/S0nikki/NexusORM/issues"
   },
   "keywords": [
     "nexus",

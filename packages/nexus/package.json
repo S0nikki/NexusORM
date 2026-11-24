@@ -1,0 +1,39 @@
+{
+  "name": "@nexus-orm/nexus",
+  "version": "0.1.0",
+  "description": "The complete Nexus ORM toolkit",
+  "author": {
+    "name": "Sonikki",
+    "url": "https://nexus.sonikki.gg"
+  },
+  "license": "MIT",
+  "homepage": "https://nexus.sonikki.gg",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/S0nikki/NexusORM"
+  },
+  "bugs": {
+    "url": "https://github.com/S0nikki/NexusORM/issues"
+  },
+  "keywords": [
+    "nexus",
+    "orm",
+    "database",
+    "typescript",
+    "cli"
+  ],
+  "type": "module",
+  "bin": {
+    "nexus": "./bin/nexus.mjs"
+  },
+  "files": [
+    "bin/"
+  ],
+  "dependencies": {
+    "@nexus-orm/core": "0.1.0",
+    "@nexus-orm/cli": "0.1.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
