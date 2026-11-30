@@ -1,0 +1,67 @@
+// something.mjs
+import fs from "node:fs";
+import path from "node:path";
+import { execSync } from "node:child_process";
+
+const bridgePath = path.resolve(
+  process.cwd(),
+  "packages",
+  "core",
+  "src",
+  "fastpath",
+  "bridge.ts"
+);
+
+console.log("Restoring bridge.ts from git...");
+execSync("git checkout -- packages/core/src/fastpath/bridge.ts", {
+  stdio: "inherit",
+});
+
+const content = fs.readFileSync(bridgePath, "utf8");
+const lines = content.split("\n");
+
+const viewDeclIdx = lines.findIndex(
+  (l) => l.includes("const view") || l.includes("let view")
+);
+const outDeclIdx = lines.findIndex(
+  (l) => l.includes("const out") || l.includes("let out")
+);
+
+const firstUseIdx = lines.findIndex(
+  (l, idx) =>
+    idx < viewDeclIdx && (/\bview\b/.test(l) || /\bout\b/.test(l))
+);
+
+console.log(`Found first use at line ${firstUseIdx + 1}`);
+console.log(`Found view declaration at line ${viewDeclIdx + 1}`);
+console.log(`Found out declaration at line ${outDeclIdx + 1}`);
+
+if (viewDeclIdx !== -1 && outDeclIdx !== -1 && firstUseIdx !== -1) {
+  const viewLine = lines[viewDeclIdx];
+  const outLine = lines[outDeclIdx];
+
+  const maxIdx = Math.max(viewDeclIdx, outDeclIdx);
+  const minIdx = Math.min(viewDeclIdx, outDeclIdx);
+  lines.splice(maxIdx, 1);
+  lines.splice(minIdx, 1);
+
+  lines.splice(firstUseIdx, 0, viewLine, outLine);
+
+  fs.writeFileSync(bridgePath, lines.join("\n"), "utf8");
+  console.log(`Successfully hoisted declarations to line ${firstUseIdx + 1}!`);
+} else {
+  console.error("Could not locate declarations or first usage line.");
+  process.exit(1);
+}
+
+console.log("\nRunning full workspace build...");
+try {
+  execSync(
+    "bun --filter @nexus-orm/core build && bun --filter @nexus-orm/cli build && bun --filter @nexus-orm/nexus build",
+    { stdio: "inherit" }
+  );
+  console.log("\nAll packages built successfully!");
+} catch (err) {
+  console.error("\nBuild failed:", err.message);
+  process.exit(1);
+}

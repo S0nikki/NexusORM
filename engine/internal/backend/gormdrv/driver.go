@@ -81,6 +81,16 @@ func (d *GormDriver) Connect(ctx context.Context, cfg protocol.ConnectionConfig)
 	}
 
 	db, err := gorm.Open(dialector, gormCfg)
+	if db != nil {
+		if sqlDB, err := db.DB(); err == nil {
+			sqlDB.SetMaxOpenConns(1)
+			sqlDB.Exec("PRAGMA journal_mode = WAL;")
+			sqlDB.Exec("PRAGMA synchronous = NORMAL;")
+			sqlDB.Exec("PRAGMA temp_store = MEMORY;")
+			sqlDB.Exec("PRAGMA cache_size = -64000;")
+			sqlDB.Exec("PRAGMA busy_timeout = 5000;")
+		}
+	}
 	if err != nil {
 		return err
 	}

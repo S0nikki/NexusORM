@@ -1,7 +1,6 @@
-
 {
   "name": "@nexus-orm/cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "CLI and migration toolkit for Project Nexus ORM",
   "author": {
     "name": "Sonikki",
@@ -41,4 +40,3 @@
     "@nexus-orm/core": "0.1.0"
   }
 }
-

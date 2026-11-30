@@ -1,7 +1,6 @@
-
 {
   "name": "@nexus-orm/core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "TypeScript-first core client and schema engine for Project Nexus ORM",
   "author": {
     "name": "Sonikki",
@@ -47,4 +46,3 @@
     "zod": "^3.23.8"
   }
 }
-

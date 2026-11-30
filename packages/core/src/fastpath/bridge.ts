@@ -40,12 +40,12 @@ export class FrameRingBuffer {
     const idx = this.cursor;
     this.cursor = (this.cursor + 1) & (this.slots.length - 1);
     
+    const view = this.views[idx];
+    const out = this.bytes[idx];
     if (!view || !out) {
       throw new Error("Nexus fastpath: failed to acquire buffer view from ring buffer");
     }
 
-    const view = this.views[idx];
-    const out = this.bytes[idx];
     view!.setUint8(0, opcode);
     view!.setUint16(1, tableId, true);
 
